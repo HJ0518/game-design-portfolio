@@ -29,7 +29,7 @@
 }
 .game-icons {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 215px));
   gap: 12px 24px;
   list-style: none;
   margin: 18px 0 8px;
@@ -86,9 +86,13 @@ a.game-icon:hover strong { color: var(--accent); }
 }
 @media (max-width: 680px) {
   .featured-grid { grid-template-columns: 1fr; }
-  .game-icons { gap: 10px; }
+  .game-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .game-icon { gap: 8px; font-size: 13px; }
   .project-row { grid-template-columns: 1fr; }
   .project-row .art { width: 100%; }
   .project-row .cardtext { padding: 12px 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(> body.portfolio-home) { scroll-behavior: smooth; }
 }
