@@ -22,3 +22,73 @@
 .tool-tags li{padding:2px 10px;border:1px solid #726963;border-radius:999px;background:var(--panel);white-space:nowrap;line-height:1.5}
 @media(max-width:900px){.background-info{grid-template-columns:1fr}}
 @media(max-width:680px){.portfolio-home .topbar nav{font-size:14px}}
+
+.portfolio-home .intro .down {
+  font-size: 32px;
+  line-height: 1.3;
+}
+.game-icons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  list-style: none;
+  margin: 18px 0 8px;
+  padding: 0;
+}
+.game-icon {
+  display: grid;
+  grid-template-columns: clamp(58px, 7vw, 80px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.game-icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+}
+.game-icon strong { display: block; color: var(--text); }
+.game-icon span span { display: block; color: var(--muted); }
+a.game-icon:hover strong { color: var(--accent); }
+.featured-projects { margin-block: 22px 12px; }
+.featured-projects h2 {
+  margin: 0 0 9px;
+  color: var(--accent);
+  font-size: 16px;
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.featured-work {
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+}
+.featured-work .art { aspect-ratio: 1; align-self: start; }
+.featured-work .cardtext { padding: 10px 12px; font-size: 13px; }
+.featured-work .cardtext strong { font-size: 16px; }
+.project-list { display: grid; gap: 14px; }
+.project-row {
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  min-height: 156px;
+}
+.project-row .art { min-width: 0; aspect-ratio: 16 / 9; }
+.project-row .art img { object-fit: contain; }
+.project-row .cardtext { justify-content: center; }
+.project-row .action { margin-top: 6px; }
+@media (max-width: 800px) {
+  .featured-work { grid-template-columns: 64px minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .featured-grid { grid-template-columns: 1fr; }
+  .game-icons { gap: 10px; }
+  .game-icon { gap: 8px; font-size: 13px; }
+  .project-row { grid-template-columns: 1fr; }
+  .project-row .art { width: 100%; }
+  .project-row .cardtext { padding: 12px 14px; }
+}
