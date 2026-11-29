@@ -1,38 +1,38 @@
-.blood-index {
+:is(.blood-index, .deck-index) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .2rem .85rem;
   padding-block: .45rem 1.2rem;
 }
-.blood-index a {
+:is(.blood-index, .deck-index) a {
   color: var(--muted);
   padding: .2rem .1rem;
   font-size: .9rem;
   line-height: 1.6rem;
 }
-.blood-index a:hover, .blood-index a:focus-visible { color: var(--accent); }
-.blood-index a[aria-current] {
+:is(.blood-index, .deck-index) a:hover, :is(.blood-index, .deck-index) a:focus-visible { color: var(--accent); }
+:is(.blood-index, .deck-index) a[aria-current] {
   color: var(--accent);
   font-size: 1.08rem;
   font-weight: 700;
 }
-.blood-deck {
+:is(.blood-deck, .deck-reader) {
   width: min(calc(100% - 32px), 1240px);
   --outfit: "Outfit", "Malgun Gothic", system-ui, sans-serif;
   --bitter: "Bitter", "Malgun Gothic", system-ui, sans-serif;
 }
 @media screen and (min-width: 1000px) {
-  .blood-deck {
+  :is(.blood-deck, .deck-reader) {
     width: min(calc(100% - 64px), 1472px);
   }
-  .blood-layout {
+  :is(.blood-layout, .deck-reader-layout) {
     display: grid;
     grid-template-columns: minmax(0, 1240px) minmax(170px, 200px);
     column-gap: clamp(24px, 2.1vw, 32px);
     align-items: start;
   }
-  .blood-index {
+  :is(.blood-index, .deck-index) {
     position: sticky;
     top: calc(var(--bar, 64px) + 20px);
     grid-area: 1 / 2;
@@ -45,7 +45,7 @@
     border-inline-start: 1px solid var(--edge);
     padding: 0 0 0 1rem;
   }
-  .blood-layout .slide-stack {
+  :is(.blood-layout, .deck-reader-layout) .slide-stack {
     grid-area: 1 / 1;
   }
 }
@@ -83,28 +83,35 @@
 .ppt-text ::selection, .ppt-table ::selection { background: #ffdb73; color: #231f20; }
 .blood-controls { display: none; }
 @media (max-width: 720px) {
-  .blood-deck { width: calc(100% - 16px); }
+  :is(.blood-deck, .deck-reader) { width: calc(100% - 16px); }
   .blood-controls { display: block; margin: 0 0 .75rem; }
-  .blood-deck:has(#readable-slides:checked) .ppt-page {
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page {
     aspect-ratio: auto;
     display: grid;
     gap: .85rem;
     padding: 1rem;
   }
-  .blood-deck:has(#readable-slides:checked) .ppt-page > * {
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page > * {
     position: static !important;
     width: auto !important;
     height: auto !important;
     white-space: normal !important;
   }
-  .blood-deck:has(#readable-slides:checked) .ppt-decoration { display: none; }
-  .blood-deck:has(#readable-slides:checked) .ppt-page p { white-space: pre-wrap; font-size: 1rem !important; }
-  .blood-deck:has(#readable-slides:checked) .ppt-page p span { font-size: inherit !important; }
-  .blood-deck:has(#readable-slides:checked) .ppt-picture img { height: auto; }
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-decoration { display: none; }
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page p { white-space: pre-wrap; font-size: 1rem !important; }
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page p span { font-size: inherit !important; }
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-picture img { height: auto; }
 }
 @media print {
-  .blood-deck { width: 100%; }
-  .blood-index, .blood-controls { display: none; }
+  :is(.blood-deck, .deck-reader) { width: 100%; }
+  :is(.blood-index, .deck-index), .blood-controls { display: none; }
   .ppt-page { break-inside: avoid; print-color-adjust: exact; }
   .ppt-page:not(:last-child) { break-after: page; }
+}
+
+.deck-reader-layout .deck-slide {
+  scroll-margin-block-start: 8px;
+}
+@media screen and (min-width: 721px) {
+  .deck-reader-layout .deck-slide { min-height: 56.25cqw; }
 }

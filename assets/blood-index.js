@@ -1,7 +1,7 @@
-const slideStack = document.querySelector(".blood-layout .slide-stack");
-const indexLinks = Array.from(document.querySelectorAll(".blood-index a"));
+const slideStack = document.querySelector(":is(.blood-layout, .deck-reader-layout) .slide-stack");
+const indexLinks = Array.from(document.querySelectorAll(":is(.blood-index, .deck-index) a"));
 const sectionLinks = new Map(indexLinks.map(link => [link.hash.slice(1), link]));
-const slides = Array.from(slideStack.querySelectorAll(".ppt-page"));
+const slides = Array.from(slideStack.children);
 
 let currentSection;
 const slideSections = slides.map(slide => {
@@ -9,7 +9,7 @@ const slideSections = slides.map(slide => {
   return currentSection;
 });
 
-let activeLink;
+let activeLink = indexLinks.find(link => link.hasAttribute("aria-current"));
 let frame = 0;
 
 function updateCurrentSection() {
