@@ -8,13 +8,13 @@
 :is(.blood-index, .deck-index) a {
   color: var(--muted);
   padding: .2rem .1rem;
-  font-size: .9rem;
+  font-size: calc(.9rem + 2.667px);
   line-height: 1.6rem;
 }
 :is(.blood-index, .deck-index) a:hover, :is(.blood-index, .deck-index) a:focus-visible { color: var(--accent); }
 :is(.blood-index, .deck-index) a[aria-current] {
   color: var(--accent);
-  font-size: 1.08rem;
+  font-size: calc(1.08rem + 2.667px);
   font-weight: 700;
 }
 :is(.blood-deck, .deck-reader) {
@@ -98,7 +98,7 @@
     white-space: normal !important;
   }
   :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-decoration { display: none; }
-  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page p { white-space: pre-wrap; font-size: 1rem !important; }
+  :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page p { white-space: pre-wrap; font-size: calc(1rem + 2.667px) !important; }
   :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-page p span { font-size: inherit !important; }
   :is(.blood-deck, .deck-reader):has(#readable-slides:checked) .ppt-picture img { height: auto; }
 }
