@@ -77,3 +77,23 @@
 .case-page .detail-actions .button{padding:10px 16px}
 .case-page .deck-viewer{overflow:visible;padding-bottom:28px}
 .case-page .deck-slide figure>a{border-radius:10px;overflow:hidden}
+
+.case-page .video-layout { padding-top: 22px; }
+.case-page .detail-content > .project-video {
+  border-top: 0;
+  padding-top: 0;
+  margin-bottom: 32px;
+  scroll-margin-top: 90px;
+}
+.project-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #121111;
+}
+.project-video .image-open { display: inline-block; margin-top: 8px; }
+.project-media { margin-bottom: 32px; }
+.project-media .project-image { border-radius: 10px; }
